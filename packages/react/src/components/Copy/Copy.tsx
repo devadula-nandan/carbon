@@ -106,7 +106,9 @@ export default function Copy({
     handleFadeOut();
   }, [handleFadeOut]);
 
-  const handleAnimationEnd = (event) => {
+  const handleAnimationEnd: AnimationEventHandler<HTMLButtonElement> = (
+    event
+  ) => {
     if (event.animationName === `${prefix}--hide-feedback`) {
       setAnimation('');
     }
