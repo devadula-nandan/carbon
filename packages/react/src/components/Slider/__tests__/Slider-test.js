@@ -9,6 +9,7 @@ import React, { useState } from 'react';
 import Slider from '../Slider';
 import userEvent from '@testing-library/user-event';
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -961,6 +962,52 @@ describe('Slider', () => {
           value: 1,
         });
       });
+
+      it.each([
+        ['ArrowRight', 4, 50, 52],
+        ['ArrowUp', 4, 50, 52],
+        ['ArrowRight', 1, 51.6, 52],
+      ])(
+        'should advance to the next step with %s (step %s) from off-grid value %s',
+        async (key, step, value, expected) => {
+          renderSlider({
+            onChange,
+            min: 0,
+            max: 100,
+            step,
+            value,
+          });
+          const theSlider = screen.getByRole('slider');
+          await userEvent.tab();
+          await userEvent.keyboard(`{${key}}`);
+
+          expect(theSlider).toHaveAttribute('aria-valuenow', `${expected}`);
+          expect(onChange).toHaveBeenLastCalledWith({ value: expected });
+        }
+      );
+
+      it.each([
+        ['ArrowRight', 3, 4, 3, 7],
+        ['ArrowRight', 3, 4, 7, 11],
+        ['ArrowRight', 3, 4, 8, 11],
+      ])(
+        'should advance to the next step with %s (min %s, step %s) from value %s (non-zero min)',
+        async (key, min, step, value, expected) => {
+          renderSlider({
+            onChange,
+            min,
+            max: 100,
+            step,
+            value,
+          });
+          const theSlider = screen.getByRole('slider');
+          await userEvent.tab();
+          await userEvent.keyboard(`{${key}}`);
+
+          expect(theSlider).toHaveAttribute('aria-valuenow', `${expected}`);
+          expect(onChange).toHaveBeenLastCalledWith({ value: expected });
+        }
+      );
 
       it('sets correct state from event with a clientX in a mousemove', () => {
         const { mouseDown, mouseUp, mouseMove } = fireEvent;
@@ -1998,6 +2045,52 @@ describe('Slider', () => {
         // Assert that the value was updated correctly (i.e., not
         // 0.30000000000000004).
         expect(lastCall.value).toBe(0.4);
+      });
+
+      it('should advance to the next step from an off-grid value', async () => {
+        const { keyboard } = userEvent;
+
+        renderTwoHandleSlider({
+          value: 50,
+          unstable_valueUpper: 80,
+          min: 0,
+          max: 100,
+          step: 4,
+          onChange,
+        });
+        const [lowerThumb] = screen.getAllByRole('slider');
+
+        act(() => lowerThumb.focus());
+        await keyboard('{ArrowRight}');
+
+        expect(lowerThumb).toHaveAttribute('aria-valuenow', '52');
+        expect(onChange).toHaveBeenLastCalledWith({
+          value: 52,
+          valueUpper: 80,
+        });
+      });
+
+      it('should advance to the next step from an off-grid value with a non-zero min', async () => {
+        const { keyboard } = userEvent;
+
+        renderTwoHandleSlider({
+          value: 8,
+          unstable_valueUpper: 80,
+          min: 3,
+          max: 100,
+          step: 4,
+          onChange,
+        });
+        const [lowerThumb] = screen.getAllByRole('slider');
+
+        act(() => lowerThumb.focus());
+        await keyboard('{ArrowRight}');
+
+        expect(lowerThumb).toHaveAttribute('aria-valuenow', '11');
+        expect(onChange).toHaveBeenLastCalledWith({
+          value: 11,
+          valueUpper: 80,
+        });
       });
     });
   });
