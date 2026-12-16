@@ -1097,7 +1097,10 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>((props, ref) => {
    */
   const calcValueForDelta = (currentValue: number, delta: number, step = 1) => {
     const base =
-      delta > 0 ? Math.round(currentValue / step) * step : currentValue;
+      delta > 0
+        ? min +
+          Math.floor(Number(((currentValue - min) / step).toFixed(10))) * step
+        : currentValue;
     const newValue = base + delta;
     const decimals = (step.toString().split('.')[1] ?? '').length;
 
