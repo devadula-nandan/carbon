@@ -68,6 +68,18 @@ describe('toSVG', () => {
     expect(node.getAttribute('viewBox')).toBe('0 0 16 16');
   });
 
+  it('should set role="img" and omit aria-hidden when aria-label is set', () => {
+    const node = toSVG({
+      elem: 'svg',
+      attrs: { ...defaultDescriptor.attrs, 'aria-label': 'Icon label' },
+      content: [],
+    });
+
+    expect(node.getAttribute('role')).toBe('img');
+    expect(node.getAttribute('aria-label')).toBe('Icon label');
+    expect(node.hasAttribute('aria-hidden')).toBe(false);
+  });
+
   it('should copy attributes unchanged on non-svg elements', () => {
     const node = toSVG(defaultDescriptor.content[0]);
 
