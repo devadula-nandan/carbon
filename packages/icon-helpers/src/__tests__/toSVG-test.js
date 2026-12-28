@@ -48,4 +48,30 @@ describe('toSVG', () => {
       node.parentNode.removeChild(node);
     }).not.toThrow();
   });
+
+  it('should set the attributes computed by getAttributes on the root', () => {
+    const node = toSVG(defaultDescriptor);
+
+    expect(node.getAttribute('aria-hidden')).toBe('true');
+    expect(node.getAttribute('focusable')).toBe('false');
+    expect(node.getAttribute('preserveAspectRatio')).toBe('xMidYMid meet');
+    expect(node.getAttribute('viewBox')).toBe('0 0 32 32');
+  });
+
+  it('should derive viewBox from width and height when missing', () => {
+    const node = toSVG({
+      elem: 'svg',
+      attrs: { width: '16', height: '16' },
+      content: [],
+    });
+
+    expect(node.getAttribute('viewBox')).toBe('0 0 16 16');
+  });
+
+  it('should copy attributes unchanged on non-svg elements', () => {
+    const node = toSVG(defaultDescriptor.content[0]);
+
+    expect(node.getAttribute('d')).toBe(defaultDescriptor.content[0].attrs.d);
+    expect(node.hasAttribute('aria-hidden')).toBe(false);
+  });
 });

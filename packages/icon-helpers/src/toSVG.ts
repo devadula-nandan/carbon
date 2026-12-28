@@ -17,7 +17,7 @@ export default function toSVG(descriptor: IconDescriptor): SVGElement {
   const attributes = elem !== 'svg' ? attrs : getAttributes(attrs);
 
   Object.keys(attributes).forEach((key) => {
-    node.setAttribute(key, attrs[key]);
+    node.setAttribute(key, String(attributes[key]));
   });
 
   for (let i = 0; i < content.length; i++) {
