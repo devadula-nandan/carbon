@@ -289,16 +289,16 @@ class CDSPaginationNav extends LitElement {
    */
   private _renderPaginationOverflow(fromIndex: number, count: number) {
     const { translateWithId: t } = this;
-    // Translators that don't know the select label key return `undefined` or
-    // the key itself. Fall back to the label built from the item translation.
-    const selectLabelKey = 'carbon.pagination-nav.select-page-number';
-    const selectLabel = t(selectLabelKey);
-    const selectAriaLabel =
-      selectLabel && selectLabel !== selectLabelKey
-        ? selectLabel
-        : `Select ${t('carbon.pagination-nav.item')} number`;
-
     if (count > 1) {
+      // Translators that don't know the select label key return `undefined` or
+      // the key itself. Fall back to the label built from the item translation.
+      const selectLabelKey = 'carbon.pagination-nav.select-page-number';
+      const selectLabel = t(selectLabelKey);
+      const selectAriaLabel =
+        selectLabel && selectLabel !== selectLabelKey
+          ? selectLabel
+          : `Select ${t('carbon.pagination-nav.item')} number`;
+
       return html`
         <li class="${prefix}--pagination-nav__list-item">
           <div class="${prefix}--pagination-nav__select">
