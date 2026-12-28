@@ -92,11 +92,10 @@ export function parseDateToPlainDate(
 
       if (!isNaN(month) && !isNaN(day) && !isNaN(year)) {
         try {
-          return Temporal.PlainDate.from({
-            year,
-            month,
-            day,
-          });
+          return Temporal.PlainDate.from(
+            { year, month, day },
+            { overflow: 'reject' }
+          );
         } catch {
           return null;
         }
@@ -334,7 +333,10 @@ export function parseDateString(
       }
     });
 
-    return Temporal.PlainDate.from({ year, month, day });
+    return Temporal.PlainDate.from(
+      { year, month, day },
+      { overflow: 'reject' }
+    );
   } catch {
     return null;
   }
