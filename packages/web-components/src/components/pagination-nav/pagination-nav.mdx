@@ -16,6 +16,7 @@ import * as PaginationNavStories from './pagination-nav.stories';
 
 - [Overview](#overview)
 - [Component API](#component-api)
+- [Translations](#translations)
 - [CDN](#cdn)
 - [Feedback](#feedback)
 
@@ -26,6 +27,23 @@ import * as PaginationNavStories from './pagination-nav.stories';
 ## Component API
 
 <ArgTypes of="cds-pagination-nav" />
+
+## Translations
+
+Use `translateWithId` to provide your own text. It receives these message IDs:
+
+| Message ID                                 | Default value        |
+| ------------------------------------------ | -------------------- |
+| `carbon.pagination-nav.next`               | `Next`               |
+| `carbon.pagination-nav.previous`           | `Previous`           |
+| `carbon.pagination-nav.item`               | `Page`               |
+| `carbon.pagination-nav.active`             | `Active`             |
+| `carbon.pagination-nav.of`                 | `of`                 |
+| `carbon.pagination-nav.select-page-number` | `Select Page number` |
+
+`carbon.pagination-nav.select-page-number` is the full label of the overflow
+select. If your function returns `undefined` or the message ID for it, the label
+falls back to `Select {item} number`, built from `carbon.pagination-nav.item`.
 
 <Markdown>{`${cdnJs({ components: ['pagination-nav'] })}`}</Markdown>
 

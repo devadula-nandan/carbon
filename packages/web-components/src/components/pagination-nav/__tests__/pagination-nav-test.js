@@ -209,6 +209,53 @@ describe('cds-pagination-nav', () => {
       expect(select.getAttribute('aria-label')).to.equal('Select Page number');
     });
 
+    it('should use the select-page-number translation as the full overflow select label', async () => {
+      const translations = {
+        'carbon.pagination-nav.item': 'ページ',
+        'carbon.pagination-nav.select-page-number': 'ページ番号を選択',
+      };
+
+      const el = await fixture(html`
+        <cds-pagination-nav
+          total-items="100"
+          items-shown="4"
+          .translateWithId="${(id) => translations[id]}">
+        </cds-pagination-nav>
+      `);
+
+      const select = el.shadowRoot.querySelector('select');
+      expect(select.getAttribute('aria-label')).to.equal('ページ番号を選択');
+    });
+
+    it('should fall back to the item translation when select-page-number is not translated', async () => {
+      const translations = { 'carbon.pagination-nav.item': 'Seite' };
+
+      const el = await fixture(html`
+        <cds-pagination-nav
+          total-items="100"
+          items-shown="4"
+          .translateWithId="${(id) => translations[id]}">
+        </cds-pagination-nav>
+      `);
+
+      const select = el.shadowRoot.querySelector('select');
+      expect(select.getAttribute('aria-label')).to.equal('Select Seite number');
+    });
+
+    it('should fall back to the item translation when the translator returns the message id', async () => {
+      const el = await fixture(html`
+        <cds-pagination-nav
+          total-items="100"
+          items-shown="4"
+          .translateWithId="${(id) =>
+            id === 'carbon.pagination-nav.item' ? 'Seite' : id}">
+        </cds-pagination-nav>
+      `);
+
+      const select = el.shadowRoot.querySelector('select');
+      expect(select.getAttribute('aria-label')).to.equal('Select Seite number');
+    });
+
     it('should respect tooltipAlignment and tooltipPosition props', async () => {
       const el = await fixture(html`
         <cds-pagination-nav

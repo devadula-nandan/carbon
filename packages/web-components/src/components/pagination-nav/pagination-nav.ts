@@ -33,6 +33,8 @@ const translationIds = {
   'carbon.pagination-nav.item': 'carbon.pagination-nav.item',
   'carbon.pagination-nav.active': 'carbon.pagination-nav.active',
   'carbon.pagination-nav.of': 'carbon.pagination-nav.of',
+  'carbon.pagination-nav.select-page-number':
+    'carbon.pagination-nav.select-page-number',
 } as const;
 
 type TranslationKey = keyof typeof translationIds;
@@ -43,6 +45,8 @@ const defaultTranslations: Record<TranslationKey, string> = {
   [translationIds['carbon.pagination-nav.item']]: 'Page',
   [translationIds['carbon.pagination-nav.active']]: 'Active',
   [translationIds['carbon.pagination-nav.of']]: 'of',
+  [translationIds['carbon.pagination-nav.select-page-number']]:
+    'Select Page number',
 };
 
 /**
@@ -285,6 +289,14 @@ class CDSPaginationNav extends LitElement {
    */
   private _renderPaginationOverflow(fromIndex: number, count: number) {
     const { translateWithId: t } = this;
+    // Translators that don't know the select label key return `undefined` or
+    // the key itself. Fall back to the label built from the item translation.
+    const selectLabelKey = 'carbon.pagination-nav.select-page-number';
+    const selectLabel = t(selectLabelKey);
+    const selectAriaLabel =
+      selectLabel && selectLabel !== selectLabelKey
+        ? selectLabel
+        : `Select ${t('carbon.pagination-nav.item')} number`;
 
     if (count > 1) {
       return html`
@@ -292,7 +304,7 @@ class CDSPaginationNav extends LitElement {
           <div class="${prefix}--pagination-nav__select">
             <select
               class="${prefix}--pagination-nav__page ${prefix}--pagination-nav__page--select"
-              aria-label="Select ${t('carbon.pagination-nav.item')} number"
+              aria-label="${selectAriaLabel}"
               ?disabled="${this.disableOverflow}"
               @change=${(e: Event) => {
                 const target = e.target as HTMLSelectElement;
