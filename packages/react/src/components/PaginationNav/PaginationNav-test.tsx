@@ -177,6 +177,62 @@ describe('PaginationNav', () => {
 
       expect(screen.getAllByLabelText('Select Seite number')).toHaveLength(2);
     });
+
+    it('should use the default English label for the overflow selects', () => {
+      render(<PaginationNav totalItems={10} itemsShown={4} page={5} />);
+
+      expect(screen.getAllByLabelText('Select Page number')).toHaveLength(2);
+    });
+
+    it('should use the translation of the full overflow select label', () => {
+      const translations: Record<string, string> = {
+        'carbon.pagination-nav.item': 'ページ',
+        'carbon.pagination-nav.select-page-number': 'ページ番号を選択',
+      };
+      render(
+        <PaginationNav
+          totalItems={10}
+          itemsShown={4}
+          page={5}
+          translateWithId={(id: string) => translations[id] ?? id}
+        />
+      );
+
+      expect(screen.getAllByLabelText('ページ番号を選択')).toHaveLength(2);
+    });
+
+    it('should use the translation of the full label when overflow is disabled', () => {
+      render(
+        <PaginationNav
+          totalItems={10}
+          itemsShown={4}
+          page={5}
+          disableOverflow
+          translateWithId={(id: string) =>
+            id === 'carbon.pagination-nav.select-page-number'
+              ? 'ページ番号を選択'
+              : id
+          }
+        />
+      );
+
+      expect(screen.getAllByLabelText('ページ番号を選択')).toHaveLength(2);
+    });
+
+    it('should fall back for translators that return undefined for the new key', () => {
+      const translateWithId = (id: string) =>
+        id === 'carbon.pagination-nav.item' ? 'Seite' : undefined;
+      render(
+        <PaginationNav
+          totalItems={10}
+          itemsShown={4}
+          page={5}
+          translateWithId={translateWithId as (id: string) => string}
+        />
+      );
+
+      expect(screen.getAllByLabelText('Select Seite number')).toHaveLength(2);
+    });
   });
 
   describe('behaves as expected', () => {

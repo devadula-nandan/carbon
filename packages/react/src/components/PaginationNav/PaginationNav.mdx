@@ -13,6 +13,7 @@ import PaginationNav from '../PaginationNav';
 ## Table of Contents
 
 - [Overview](#overview)
+- [Translation](#translation)
 - [Component API](#component-api)
 - [Feedback](#feedback)
 
@@ -21,6 +22,25 @@ import PaginationNav from '../PaginationNav';
 ## Overview
 
 <Canvas of={PaginationNavStories.Default} />
+
+## Translation
+
+Use `translateWithId` to translate the text of the component. It is called with
+one of these ids:
+
+| Id                                         | Default value        |
+| ------------------------------------------ | -------------------- |
+| `carbon.pagination-nav.next`               | `Next`               |
+| `carbon.pagination-nav.previous`           | `Previous`           |
+| `carbon.pagination-nav.item`               | `Page`               |
+| `carbon.pagination-nav.active`             | `Active`             |
+| `carbon.pagination-nav.of`                 | `of`                 |
+| `carbon.pagination-nav.select-page-number` | `Select Page number` |
+
+`carbon.pagination-nav.select-page-number` is the full accessible label of the
+page picker behind the "…". If `translateWithId` returns nothing, or the id
+itself, for it, the label is `Select` followed by the translation of
+`carbon.pagination-nav.item` and `number`, as before.
 
 ## Component API
 
